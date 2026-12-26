@@ -1,0 +1,10 @@
+input
+references
+results
+reports
+work
+.snakemake
+.nextflow*
+.git
+.idea
+.venv

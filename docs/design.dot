@@ -1,0 +1,35 @@
+digraph DAG {
+  rankdir=LR;
+  node [shape=box,fontname="Arial"];
+  metadata [label="BioSample\nSRA manifest"];
+  fastq [label="FASTQ"];
+  ref [label="Reference FASTA"];
+  idx [label="BWA index"];
+  rawqc [label="Raw QC"];
+  trim [label="Trimmed FASTQ"];
+  trimqc [label="Trimmed QC"];
+  bam [label="Sorted BAM + BAI"];
+  depth [label="Coverage"];
+  vcf [label="VCF + index"];
+  report [label="MultiQC HTML"];
+  node [shape=ellipse];
+  download [label="SRA Toolkit"];
+  reference [label="Ensembl + NCBI"];
+  q1 [label="FastQC"];
+  t [label="fastp"];
+  q2 [label="FastQC"];
+  i [label="BWA index"];
+  map [label="BWA / SAMtools"];
+  cov [label="SAMtools"];
+  var [label="BCFtools"];
+  mq [label="MultiQC"];
+  metadata -> download -> fastq;
+  fastq -> q1 -> rawqc;
+  fastq -> t; rawqc -> t [style=dashed]; t -> trim;
+  trim -> q2 -> trimqc;
+  reference -> ref -> i -> idx;
+  trim -> map; trimqc -> map [style=dashed]; idx -> map;
+  map -> bam; bam -> cov -> depth;
+  bam -> var; idx -> var; var -> vcf;
+  rawqc -> mq; trim -> mq; trimqc -> mq; depth -> mq; vcf -> mq; mq -> report;
+}
