@@ -72,20 +72,3 @@ Po wykonaniu Nextflow:
 
 Wygenerowane pliki HTML i DAG należy umieścić w repozytorium. Nie przesyłaj plików FASTQ.gz, BAM ani archiwów SRA. Raporty mogą zawierać ścieżki lokalne – przed publikacją sprawdź ich zawartość.
 
-## 6. Publikacja na GitHub
-Załóż nowe repozytorium (np. SARSCoV2_WMS) w GitHub. W PowerShell, po wykonaniu obliczeń, w katalogu projektu:
-
-~~~powershell
-git init
-git add .
-git status
-git commit -m "SARS-CoV-2 variant analysis with Snakemake and Nextflow"
-git branch -M main
-git remote add origin https://github.com/TWOJ_LOGIN/SARSCoV2_WMS.git
-git push -u origin main
-~~~
-
-Zastąp TWOJ_LOGIN własnym loginem. Sprawdź git status i git ls-files przed wysłaniem. GitHub może wymagać logowania przez Git Credential Manager. Repozytorium prywatne umożliwia nadanie dostępu prowadzącej bez publicznego udostępniania.
-
-## 7. Stan weryfikacji
-Na etapie tworzenia projektu sprawdzono statycznie skrypty i wygenerowano graf projektowy. Nie wykonano budowy obrazu, rzeczywistego pobrania danych ani obu WMS na BioSample. Nie podano fikcyjnych wyników ani raportu wykonania. Niezbędne jest uruchomienie w Dockerze na komputerze użytkownika; w razie różnic w pakietach, metadanych lub dostępności zewnętrznych usług trzeba zweryfikować komunikaty błędów. 
